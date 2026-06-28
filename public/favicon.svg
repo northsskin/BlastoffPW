@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Favicon: a cropped, icon-only version of the rocket mark, recolored white-on-
+  navy so it stays legible at 16px. Generated from the same rocket geometry as
+  src/components/RocketMark.jsx. Replace with /public/favicon.png if a raster
+  square crop of the owner's real logo is preferred.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <rect width="120" height="120" rx="26" fill="#0B1F3A"/>
+  <!-- Fins -->
+  <path d="M47 70 L34 92 L47 83 Z" fill="#16365C"/>
+  <path d="M73 70 L86 92 L73 83 Z" fill="#16365C"/>
+  <!-- Body -->
+  <path d="M60 16 C 71 30, 75 49, 75 70 L 75 81 C 75 88, 69 92, 60 92 C 51 92, 45 88, 45 81 L 45 70 C 45 49, 49 30, 60 16 Z" fill="#FFFFFF"/>
+  <!-- Window -->
+  <circle cx="60" cy="50" r="10" fill="#4A90D9"/>
+  <circle cx="57" cy="47" r="2.4" fill="#FFFFFF" opacity="0.9"/>
+  <!-- Water-spray exhaust -->
+  <g fill="#4A90D9">
+    <path transform="translate(60 100) scale(1)" d="M0 -7 C 4 -1, 5 3, 0 7 C -5 3, -4 -1, 0 -7 Z"/>
+    <path transform="translate(49 107) scale(0.7)" d="M0 -7 C 4 -1, 5 3, 0 7 C -5 3, -4 -1, 0 -7 Z" opacity="0.8"/>
+    <path transform="translate(71 107) scale(0.7)" d="M0 -7 C 4 -1, 5 3, 0 7 C -5 3, -4 -1, 0 -7 Z" opacity="0.8"/>
+  </g>
+</svg>

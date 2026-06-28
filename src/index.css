@@ -1,0 +1,76 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    /* Offset anchor jumps so the sticky nav doesn't cover section headings. */
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    @apply bg-white font-sans text-slate-600 antialiased;
+    font-size: 1.125rem;
+    line-height: 1.6;
+  }
+
+  /* Headlines use the display face with tight tracking, per the type spec. */
+  h1,
+  h2 {
+    @apply font-display tracking-tightest text-navy-900;
+  }
+
+  h3 {
+    @apply font-display text-navy-900;
+  }
+
+  /* Visible, branded keyboard focus on every interactive element — styled in
+     ignition-orange rather than the browser default. Only shows for keyboard
+     users (:focus-visible), so mouse clicks stay clean. */
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  [tabindex]:focus-visible,
+  summary:focus-visible {
+    outline: 3px solid #ff7a33;
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  /* Respect reduced-motion globally: kill smooth scroll + any incidental
+     CSS animation/transition. Component-level JS also branches on this. */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  /* Mono telemetry label used for eyebrows, "T-MINUS" markers, prices. */
+  .telemetry {
+    @apply font-mono uppercase tracking-widecaption;
+  }
+
+  /* Shared section padding — generous vertical rhythm (6rem desktop /
+     3.5rem mobile) so the page breathes. */
+  .section-pad {
+    @apply py-14 sm:py-20 lg:py-24;
+  }
+
+  .container-x {
+    @apply mx-auto w-full max-w-content px-5 sm:px-8;
+  }
+}
