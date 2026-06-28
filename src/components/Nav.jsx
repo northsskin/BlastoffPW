@@ -47,7 +47,7 @@ export default function Nav() {
     >
       <nav className="container-x flex h-16 items-center justify-between sm:h-20" aria-label="Primary">
         <a href="#top" className="shrink-0" aria-label="Blast Off Cleaning — back to top">
-          <Logo tone={onLight ? 'dark' : 'light'} />
+          <Logo tone={onLight ? 'dark' : 'light'} className="h-11 sm:h-12" />
         </a>
 
         {/* Desktop links */}

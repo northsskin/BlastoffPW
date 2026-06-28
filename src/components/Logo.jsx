@@ -1,33 +1,31 @@
-import RocketMark from './RocketMark.jsx'
-
 // ---------------------------------------------------------------------------
-// Logo — the full lockup: rocket mark + "BLAST OFF / CLEANING" wordmark.
+// Logo — the owner's real lockup (rocket + water-spray + "BLAST OFF CLEANING").
 // ---------------------------------------------------------------------------
-// Built from the vector RocketMark plus the display typeface so it stays crisp
-// and recolors for light (nav, on-cloud) and dark (hero, footer) backgrounds.
+// The supplied artwork is navy-on-white with no transparency, so two keyed,
+// trimmed variants are generated into /public:
+//   • logo.png       — navy artwork, transparent bg  → use on LIGHT backgrounds
+//   • logo-light.png — recolored cloud-white          → use on DARK backgrounds
+// Pick the variant by `tone` so the mark never disappears into its background.
 //
-// To use the owner's exact supplied artwork instead, replace the markup here
-// with: <img src="/logo.png" alt="Blast Off Cleaning" />
+// (The animated hero rocket uses the vector RocketMark; this static lockup is
+// the brand signature in the nav and footer.)
 // ---------------------------------------------------------------------------
 
 /**
  * @param {object} props
- * @param {'dark'|'light'} [props.tone='dark']  'dark' = navy text (light bg),
- *                                               'light' = white text (dark bg).
- * @param {string} [props.className]
+ * @param {'dark'|'light'} [props.tone='dark']  'dark' = navy logo (light bg),
+ *                                               'light' = white logo (dark bg).
+ * @param {string} [props.className]  Sizing utilities (set a height; width auto).
  */
-export default function Logo({ tone = 'dark', className = '' }) {
-  const wordmark = tone === 'light' ? 'text-white' : 'text-navy-900'
-
+export default function Logo({ tone = 'dark', className = 'h-12' }) {
+  const src = tone === 'light' ? '/logo-light.png' : '/logo.png'
   return (
-    <span className={`inline-flex items-center gap-2.5 ${className}`}>
-      <RocketMark className="h-9 w-auto sm:h-10" title="Blast Off Cleaning" />
-      <span className="flex flex-col leading-none">
-        <span className={`font-display text-xl font-bold tracking-tightest sm:text-2xl ${wordmark}`}>
-          BLAST OFF
-        </span>
-        <span className="telemetry mt-0.5 text-[0.6rem] font-medium text-spray">CLEANING</span>
-      </span>
-    </span>
+    <img
+      src={src}
+      alt="Blast Off Cleaning"
+      width={560}
+      height={520}
+      className={`w-auto ${className}`}
+    />
   )
 }

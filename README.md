@@ -35,6 +35,19 @@ there. Then:
 3. **Logo / share image** — see `public/README-logo.md` for `logo.png`,
    `favicon.png`, and the `og-image.png` social preview.
 
+## Seeing a blank white page?
+
+The app needs to be served by the dev server or a static host — it's a React
+app, not a plain HTML file:
+
+- Run **`npm install`** then **`npm run dev`** and open the printed
+  `localhost` URL. Don't open `index.html` (or `dist/index.html`) directly
+  with `file://` — browsers block ES-module scripts over `file://`, which
+  shows a blank page.
+- After `npm run build`, serve the `dist/` folder (e.g. `npm run preview`),
+  don't double-click the file. The build uses relative asset paths
+  (`base: './'`) so it also works when hosted from a sub-path.
+
 ## Design notes
 
 - The hero is the one "bold" moment: a rocket launches on load, drawing its

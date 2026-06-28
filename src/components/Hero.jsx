@@ -160,9 +160,8 @@ function LaunchLayer({ reduce, onLaunchComplete }) {
         {DROPLETS.map((d, i) => (
           <motion.circle
             key={i}
-            r={d.r}
             fill="#4A90D9"
-            initial={{ cx: d.cx, cy: d.cy, opacity: 0 }}
+            initial={{ cx: d.cx, cy: d.cy, r: d.r, opacity: 0 }}
             animate={{
               cx: d.cx + d.dx,
               cy: d.cy + d.dy,

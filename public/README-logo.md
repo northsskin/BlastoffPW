@@ -1,15 +1,21 @@
 # Logo & share-image assets
 
-The brand language is driven by a vector rocket mark (see
-`src/components/RocketMark.jsx`), so the site renders crisply with no raster
-logo required. To use the owner's exact supplied artwork instead:
+The owner's supplied logo (navy rocket + water-spray + "BLAST OFF CLEANING")
+is wired in. The original artwork was navy-on-white with **no transparency**,
+so the following were generated from it and are what the site actually uses:
 
-- **`/public/logo.png`** — full lockup (rocket + "BLAST OFF / CLEANING"). Once
-  added, swap the markup in `src/components/Logo.jsx` for
-  `<img src="/logo.png" alt="Blast Off Cleaning" />`.
-- **`/public/favicon.png`** — optional square, icon-only crop of the rocket for
-  browsers that prefer a raster favicon. An SVG favicon
-  (`/public/favicon.svg`, generated from the same mark) already ships.
-- **`/public/og-image.png`** — 1200×630 share image (rocket on navy + wordmark)
-  for text-message / social previews. Referenced from the Open Graph tags in
-  `index.html`; add the file before launch so previews render.
+- **`logo.png`** — navy artwork, white background keyed out to transparent,
+  trimmed. Used on **light** backgrounds (nav when scrolled, contact area).
+- **`logo-light.png`** — the same shape recolored cloud-white. Used on **dark**
+  backgrounds (nav over the hero, footer) so it doesn't vanish into the navy.
+- **`og-image.png`** — 1200×630 social/share preview (white logo on navy),
+  referenced by the Open Graph / Twitter tags in `index.html`.
+- **`favicon.svg`** — crisp vector rocket icon (matches the brand mark).
+
+`Logo.jsx` picks `logo.png` vs `logo-light.png` automatically via its `tone`
+prop. If you want to regenerate these from a new source file, the original
+upload was a navy-on-white PNG; re-run the keying with any white background
+to transparent + recolor-to-white step.
+
+Optional: add `/public/favicon.png` (a square raster crop) if you want a PNG
+favicon in addition to the SVG.
